@@ -8,8 +8,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Respaldos comprimidos
+# Respaldos comprimidos y archivos fuente de Blender
 *.zip
+*.blend
+*.blend1
 
 # Editores
 .vscode/

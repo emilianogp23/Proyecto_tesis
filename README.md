@@ -9,7 +9,8 @@ Tesis de Maestría en Ingeniería Eléctrica, Universidad de Guanajuato. Resumen
 | Carpeta | Plataforma | Estado |
 |---|---|---|
 | [bebop/](bebop/) | Parrot Bebop 2, interiores | Control de vuelo en órbita, localización con ArUco, video y reconstrucción con COLMAP. Volado en real (oct 2026). Migrado de [Vuelo_bebop_v1](https://github.com/emilianogp23/Vuelo_bebop_v1). |
-| [matrice100/](matrice100/) | DJI Matrice 100, exteriores | Estructura inicial. La simulación en Gazebo (`drone_gazebo`) está pendiente de subir. |
+| [matrice100/](matrice100/) | DJI Matrice 100, exteriores | Simulación en Gazebo (`drone_gazebo/`) integrada con los nodos de `control_bebop`. |
+| [optimizador/](optimizador/) | Python puro (sin ROS) | Optimizador multiobjetivo de trayectorias (en desarrollo; ver [PLAN_IMPLEMENTACION.md](PLAN_IMPLEMENTACION.md)). |
 
 ## Uso
 
