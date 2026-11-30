@@ -149,5 +149,4 @@ La nube densa de COLMAP (`patch_match_stereo`) solo existe con CUDA. Opciones:
 - **Recorte del objeto.** La nube incluye piso, paredes y caja. Para el NBV
   habrá que recortar el volumen del objeto (por ejemplo con la caja
   conocida, tapa a ~0.95 m).
-- Los intrínsecos del Bebop real no están calibrados; si se calibra la
-  cámara, pasarlos con `--camera-model OPENCV --camera-params fx,fy,cx,cy,k1,k2,p1,p2`.
+- Los intrínsecos del Bebop real ya están calibrados (`config/bebop2_camera_calib.yaml`, 23 oct 2026); se pueden pasar con `--camera-model OPENCV --camera-params fx,fy,cx,cy,k1,k2,p1,p2`.

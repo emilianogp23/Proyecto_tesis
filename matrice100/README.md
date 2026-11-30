@@ -12,7 +12,7 @@ Paquete ROS 2 `drone_gazebo` (probado en el escritorio: Ubuntu 24.04, ROS 2 Jazz
 - `launch/sim.launch.py`: teleoperación directa con `drone_teleop`.
 - `config/matrice.yaml`: escala los parámetros del Bebop. Órbita de radio 20 m a 6 m de altura (centro (−1.92, 10), ~1 m/s, `lookat`) alrededor de la estación de bomberos; geocerca de ±35 m y techo de 15 m; `no_fly_boxes` con el edificio y margen de 2 m para que RETURN_HOME y RECOVERY lo rodeen (`route_around` en `bebop/control_bebop/control_bebop/safety.py`); sin visión ni deriva de odometría; cámara a 20 fps en `/camera/image_raw`.
 - `config/bridge*.yaml`, `config/joy_params.yaml`: puente ROS↔Gazebo y mando.
-- `worlds/drone_world.sdf` y `models/`: Matrice 100, estación de bomberos (`collapsed_fire_station`, `edificio_01`), plataforma de aterrizaje. Incluye los `.blend` originales de los modelos.
+- `worlds/drone_world.sdf` y `models/`: Matrice 100, estación de bomberos (`collapsed_fire_station`, `edificio_01`), plataforma de aterrizaje. Solo incluye las mallas que carga Gazebo (los `.blend` fuente se excluyen en `.gitignore`).
 
 **Depende de `control_bebop`** (`exec_depend`): sin ese paquete en el workspace no arranca, y un cambio de tópicos o parámetros en `bebop/control_bebop` puede romper `matrice_flight.launch.py`. Las pruebas `test_route.py` del Bebop ya usan la geometría de la estación de bomberos.
 
