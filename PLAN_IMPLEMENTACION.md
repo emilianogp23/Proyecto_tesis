@@ -324,10 +324,10 @@ Cuando se fije un valor, ponerlo en `parametros.py` con un comentario de dónde 
 
 ## Registro de avance
 
-- [ ] Paso 1 — Trabajo local subido a GitHub
+- [x] Paso 1 — Trabajo local subido a GitHub (PR #3, commit `9e9b01a`)
 - [x] Paso 2 — Batería en los bags (25 nov: `/bebop/battery` probado con el dron en el piso)
-- [ ] Paso 3 — `optimizador/` y `parametros.py`
-- [ ] Paso 4 — `energia.py`
+- [x] Paso 3 — `optimizador/` y `parametros.py` (25 nov). Escenarios `CORRAL` (geocerca ±1.7 m, z 1.0–1.7 m, caja en (0.70, 0, 0.25)) y `EDIFICIO` (±34.7 m, z 1.0–14.7 m). Siguen en `None`: `P_av` de los dos (paso 7), `theta_max` del Bebop (falta leer MaxTilt del firmware), `T_max` y `psi_dot_max` del Matrice y `t_exp` de las cámaras.
+- [x] Paso 4 — `energia.py` (30 nov; lo programó Emiliano, 22 pruebas en `optimizador/tests/`). Con `eta` 0.45 y `P_av` 0: Bebop en hover `v_h` 5.91 m/s, 29.2 W ideal y 64.8 W eléctrica (~28 min con 30 Wh); Matrice con mínimo de potencia a 8.8 m/s (231 W contra 307 W en hover); el polinomio difiere ≤ 0.8 % del modelo completo con ‖v‖ ≤ 0.5 m/s y ‖a‖ ≤ 1 m/s². La integral usa `scipy.integrate.trapezoid`.
 - [ ] Paso 5 — Corral preparado (+ primer n_reg)
 - [ ] Paso 6 — `modelo_previo.py`
 - [ ] Paso 7 — Vuelo de calibración y `calibracion.py`

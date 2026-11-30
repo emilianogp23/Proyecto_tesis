@@ -1,6 +1,6 @@
 # Contexto de la sección Bebop (antes Vuelo_bebop_v1)
 
-Última actualización: 25 nov 2026. Resumen de [DOCUMENTACION.md](DOCUMENTACION.md) más el estado actual. Detalle de pruebas y localización: [GUIA_PRUEBAS_Y_LOCALIZACION.md](GUIA_PRUEBAS_Y_LOCALIZACION.md); real contra simulación: [ARQUITECTURA_VUELO.md](ARQUITECTURA_VUELO.md).
+Última actualización: 30 nov 2026. Resumen de [DOCUMENTACION.md](DOCUMENTACION.md) más el estado actual. Detalle de pruebas y localización: [GUIA_PRUEBAS_Y_LOCALIZACION.md](GUIA_PRUEBAS_Y_LOCALIZACION.md); real contra simulación: [ARQUITECTURA_VUELO.md](ARQUITECTURA_VUELO.md).
 
 ## 1. Qué es
 Sistema ROS 2 para volar un Parrot Bebop 2 en órbita circular alrededor de un objeto, con la cámara al centro, y grabar video para reconstruirlo en 3D. Fases: (1) vuelo y video, (2) reconstrucción, (3) NBV (Next Best View), (4) segundo vuelo optimizado. Existen la fase 1 y un primer pipeline de la fase 2 con COLMAP (`scripts/reconstruccion_3d.py`, salidas en `control_bebop/reconstrucciones/`). NBV no existe todavía.
@@ -82,7 +82,7 @@ Dinámica del Bebop real: pitch/roll es inclinación (≈ aceleración), retardo
 - Revisar que no quede un `ros2 bag record` colgado tras cerrar un launch (`pgrep -fa "ros2 bag"`).
 
 ## 8. Siguiente paso
-Seguir el registro de avance de `../PLAN_IMPLEMENTACION.md`. Lo inmediato: los pasos 3 y 4 (`optimizador/parametros.py`, `energia.py`).
+Seguir el registro de avance de `../PLAN_IMPLEMENTACION.md`. Los pasos 3 y 4 están hechos (`optimizador/parametros.py`, `energia.py`, 30 nov); lo inmediato es el paso 5 (medir el corral y sacar el primer `n_reg`).
 
 Pendiente del vuelo: vuelo 3 de la guía (hover con la visión al mando: `real_flight.launch.py correccion:=true`) y luego vuelo 4 (órbita en `lookat`). Antes de despegar, `ros2 topic hz /bebop/odom` (el intento de las 15:45 del 23 oct no tenía odometría). Ponerle textura a la caja para la reconstrucción. Tras cada vuelo: `python3 control_bebop/scripts/analisis_bag.py <bag>`.
 
